@@ -4,6 +4,10 @@ import path from 'path';
 import dotenv from 'dotenv';
 import { installLogin } from './login';
 
+// Browser-tab icon, inlined for the login page (same as index.html).
+const APP_ICON =
+  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%234F46E5'/%3E%3Ccircle cx='28' cy='28' r='19' fill='none' stroke='%23fff' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='m43 43 12 12' fill='none' stroke='%23fff' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M18 37V25l7 5v-5l7 5V18h6v19z' fill='%23FDE047'/%3E%3C/svg%3E";
+
 dotenv.config();
 
 const app = express();
@@ -26,6 +30,7 @@ installLogin(app, {
   username: process.env.APP_USERNAME || 'user',
   password: process.env.APP_PASSWORD || '',
   accent: '#4f46e5',
+  icon: APP_ICON,
 });
 
 // Per-IP rate limit on the AI endpoints
